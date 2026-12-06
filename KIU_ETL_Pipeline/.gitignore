@@ -1,0 +1,6 @@
+ac_data/raw/
+ac_data/synthetic/
+ac_data/processed/
+.Rhistory
+.RData
+.Renviron

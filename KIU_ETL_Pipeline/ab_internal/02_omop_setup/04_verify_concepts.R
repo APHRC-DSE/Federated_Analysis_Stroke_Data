@@ -1,0 +1,12 @@
+mapping_files <- c("Conditions_symptoms_usagi.csv","Observations_usagi.csv","Observation_values_usagi.csv","Vitals_usagi.csv","Vital_units_usagi.csv","Procedures_usagi.csv","Lab_Test.csv","lab_values.csv","Lab_units.csv","Drugs_usagi_final_2026-11-25.csv")
+map_check <- do.call(rbind,lapply(mapping_files,function(f){ x <- db_read_csv(file.path("ac_data/mappings",f)); data.frame(file=f,source_code=x$sourceCode,concept_id=as.integer(x$conceptId),expected_domain=x$domainId) }))
+db_assert(nrow(map_check)==375L && !anyNA(map_check$concept_id),"Invalid mapping register")
+ids_check <- unique(map_check$concept_id)
+concept_check <- DBI::dbGetQuery(kiu_con,paste0("SELECT concept_id,concept_name,domain_id,standard_concept,invalid_reason FROM cdm.concept WHERE concept_id IN (",paste(ids_check,collapse=","),")"))
+map_check <- merge(map_check,concept_check,by="concept_id",all.x=TRUE)
+map_check$status <- with(map_check,ifelse(concept_id==0,"REVIEW_ZERO",ifelse(is.na(concept_name),"MISSING",ifelse(!is.na(invalid_reason)&nzchar(invalid_reason),"INVALID",ifelse(!is.na(expected_domain)&expected_domain!=domain_id,"DOMAIN_MISMATCH",ifelse(is.na(standard_concept)|standard_concept!="S","REVIEW_NONSTANDARD","OK"))))))
+write.csv(map_check,file.path(db_report_dir,"mapping_concept_check.csv"),row.names=FALSE)
+db_assert(!any(map_check$status %in% c("MISSING","INVALID","DOMAIN_MISMATCH")),"Mapping concept failures: see report")
+message("Review zero and nonstandard mappings before production.")
+
+message("All mapped IDs checked; actual transformed constants are checked in 02_validate_target.R.")

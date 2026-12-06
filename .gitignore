@@ -1,0 +1,32 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Large vocabulary files
+KIU_ETL_Pipeline/ac_data/vocabulary*/
+
+# Local RStudio files
+.Rproj.user/
+.Rproj.user_backup/
+.Rhistory
+.RData
+.Renviron
+
+# Confidential data and generated outputs
+KIU_ETL_Pipeline/ac_data/production/
+KIU_ETL_Pipeline/ac_data/processed_production/
+KIU_ETL_Pipeline/ac_data/reports/
+KIU_ETL_Pipeline/ac_data/jdbc/
+
+# Software installers
+*.msi
+*.exe
+
+# Generated diagnostic logs
+*.log
+errorReportSql.txt
+KIU_ETL_Pipeline/output/
+
+# Automatically generated SQL scripts
+KIU_ETL_Pipeline/ac_data/sql/

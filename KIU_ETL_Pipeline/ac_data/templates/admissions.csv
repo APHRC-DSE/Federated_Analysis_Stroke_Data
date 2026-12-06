@@ -1,0 +1,1 @@
+patient_id,admission_date,symptom_onset_date,stroke_diagnosis_date,transfer_from_another_facility,went_to_icu,outcome_event,outcome_date,visit_end_date,visit_end_rule,death_date

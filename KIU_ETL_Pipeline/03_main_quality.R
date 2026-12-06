@@ -1,0 +1,7 @@
+source("00_run_config.R")
+source("aa_config/database_settings.R")
+source("aa_config/database_dependencies.R")
+source("aa_config/database_helpers.R")
+source("ab_internal/01_database_config/01_login.R")
+source("ab_internal/01_database_config/03_connect_and_schemas.R")
+for(f in c("01_configure.R","02_achilles.R","03_dqd.R","04_review.R")) source(file.path("ab_internal/09_data_quality",f))

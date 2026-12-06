@@ -1,0 +1,6 @@
+sourceCode,sourceName,sourceFrequency,sourceAutoAssignedConceptIds,ADD_INFO:ucum_code,ADD_INFO:used_for,ADD_INFO:target_hint,matchScore,mappingStatus,equivalence,statusSetBy,statusSetOn,conceptId,conceptName,domainId,mappingType,comment,createdBy,createdOn,assignedReviewer
+KIU_VUNIT_SCORE,score,284,,{score},GCS: may have no unit concept; 0 is acceptable,"UCUM, domain Unit",1.00,APPROVED,EQUAL,Shabie,1794491912157,44777566,score,Unit,MAPS_TO,,<auto>,1794491881088,
+KIU_VUNIT_PERCENT,percent,278,,%,oxygen saturation,"UCUM, domain Unit",1.00,APPROVED,EQUAL,Shabie,1794491920757,8554,percent,Unit,MAPS_TO,,Shabie,1794491919757,
+KIU_VUNIT_PER_MIN,per minute,434,,/min,"heart rate, respiratory rate","UCUM, domain Unit",1.00,APPROVED,EQUAL,Shabie,1794491928990,8541,per minute,Unit,MAPS_TO,,Shabie,1794491927550,
+KIU_VUNIT_CEL,degree Celsius,81,,Cel,temperature,"UCUM, domain Unit",1.00,APPROVED,EQUAL,Shabie,1794491941942,586323,degree Celsius,Unit,MAPS_TO,,<auto>,1794491881749,
+KIU_VUNIT_MMHG,millimeter mercury column,588,,mm[Hg],blood pressure,"UCUM, domain Unit",1.00,APPROVED,EQUAL,Shabie,1794491943260,8876,millimeter mercury column,Unit,MAPS_TO,,<auto>,1794491882502,
